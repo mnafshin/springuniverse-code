@@ -45,12 +45,12 @@ class OrderTest {
     }
 
     @Test
-    void withTransactionalADeclinedCardStillCommitsBecauseTheExceptionIsChecked() throws Exception {
+    void aDeclinedCardRollsBackTheStockAndTheOrder() throws Exception {
         int stock = coffeeStock();
         long count = this.orders.count();
         this.mvc.perform(post("/orders").contentType(MediaType.APPLICATION_JSON).content(order("declined")))
                 .andExpect(status().isPaymentRequired());
-        assertThat(coffeeStock()).isEqualTo(stock - 1);
-        assertThat(this.orders.count()).isEqualTo(count + 1);
+        assertThat(coffeeStock()).isEqualTo(stock);
+        assertThat(this.orders.count()).isEqualTo(count);
     }
 }

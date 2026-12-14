@@ -16,7 +16,7 @@ class OrderService {
         this.payments = payments;
     }
 
-    @Transactional
+    @Transactional(rollbackFor = PaymentDeclinedException.class)
     Order placeOrder(Long productId, String card) throws PaymentDeclinedException {
         Product product = products.findById(productId).orElseThrow();
         product.takeOne();
