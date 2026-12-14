@@ -1,6 +1,7 @@
 package info.mnafshin.springuniverse.shop;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 class OrderService {
@@ -15,6 +16,7 @@ class OrderService {
         this.payments = payments;
     }
 
+    @Transactional
     Order placeOrder(Long productId, String card) throws PaymentDeclinedException {
         Product product = products.findById(productId).orElseThrow();
         product.takeOne();

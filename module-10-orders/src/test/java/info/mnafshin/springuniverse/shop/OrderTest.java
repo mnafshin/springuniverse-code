@@ -45,7 +45,7 @@ class OrderTest {
     }
 
     @Test
-    void aDeclinedCardStillTakesOneCoffeeAndSavesTheOrder() throws Exception {
+    void withTransactionalADeclinedCardStillCommitsBecauseTheExceptionIsChecked() throws Exception {
         int stock = coffeeStock();
         long count = this.orders.count();
         this.mvc.perform(post("/orders").contentType(MediaType.APPLICATION_JSON).content(order("declined")))
