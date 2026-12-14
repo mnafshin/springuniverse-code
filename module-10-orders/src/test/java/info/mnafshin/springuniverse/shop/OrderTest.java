@@ -43,4 +43,14 @@ class OrderTest {
         assertThat(coffeeStock()).isEqualTo(stock - 1);
         assertThat(this.orders.count()).isEqualTo(count + 1);
     }
+
+    @Test
+    void aDeclinedCardStillTakesOneCoffeeAndSavesTheOrder() throws Exception {
+        int stock = coffeeStock();
+        long count = this.orders.count();
+        this.mvc.perform(post("/orders").contentType(MediaType.APPLICATION_JSON).content(order("declined")))
+                .andExpect(status().isPaymentRequired());
+        assertThat(coffeeStock()).isEqualTo(stock - 1);
+        assertThat(this.orders.count()).isEqualTo(count + 1);
+    }
 }
