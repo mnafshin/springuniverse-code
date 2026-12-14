@@ -55,5 +55,6 @@
         <module>module-08-shop</module>
         <module>module-09-shop</module>
         <module>module-09-catalog</module>
+        <module>module-10-orders</module>
     </modules>
 </project>
